@@ -3,16 +3,18 @@
 My dotfiles to follow DRY principle...
 
 > [!WARNING]
-> "This setup is a personal, minimal configuration. Don't use it blindly; instead, explore and customize it to fit your specific needs. If you're new to Linux, start with a user-friendly distro like Mint or Ubuntu before attempting this.
+> "This setup is a personal, minimal configuration. Explore and customize it to fit your specific needs. If you're new to Linux, start with a user-friendly distro like Mint or Ubuntu before attempting this.
 
 ## Packages
 
 ### Official Repo
 Needed
 ```
-hyprpicker hyprpaper neovim noto-fonts noto-fonts-emoji noto-fonts-extra noto-fonts-cjk waybar gnome-terminal chromium cava scrcpy nemo rofi-wayland cmus copyq fastfetch
+hyprpicker hyprpaper neovim noto-fonts noto-fonts-emoji noto-fonts-extra noto-fonts-cjk waybar gnome-terminal cava dolphin rofi-wayland cmus copyq fastfetch
 ```
 
+### Yay Repo
+brave-bin
 
 ## Installation
 
