@@ -1,22 +1,29 @@
 {
 "include": "~/.dotfiles/waybar/modules",
 "layer": "top",
-"exclusive": true,
+"exclusive": false,
 "passthrough": false,
 "position": "top",
+"height": 34,
 "spacing": 3,
 "fixed-center": true,
-"ipc": true,
-"margin-top": 0,
-"margin-left": 0,
-"margin-right": 0,
+"margin-top": -34, // 8px from the edge: Hyprland reserves 42 (hyprland.lua)
+"margin-left": 8,
+"margin-right": 8,
 "margin-bottom": 0,
 
 "modules-left": [
-	"custom/cava",
+	"hyprland/workspaces",
+	"clock"
+	],
+
+"modules-center": [
+	"custom/cava"
 	],
 
 "modules-right": [
 	"custom/lumi",
+	"pulseaudio",
+	"custom/swaync"
 	]
 }

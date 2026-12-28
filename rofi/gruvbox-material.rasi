@@ -29,7 +29,9 @@
 
   highlight: underline bold #eee0b7;
 
-  transparent: rgba(0, 0, 0, 0.1);
+  transparent: rgba(0, 0, 0, 0);
+  surface: #1d2021d9;
+  accent: #fe8019;
 }
 
 window {
@@ -39,7 +41,7 @@ window {
   height: 560px;
   width: 600px;
 
-  background-color: @transparent;
+  background-color: @surface;
   spacing: 0;
   children: [mainbox];
   orientation: horizontal;
@@ -61,9 +63,9 @@ inputbar {
   color: @gruv6;
   padding: 14px;
   background-color: @transparent;
-  border-color: @gruv6;
+  border-color: @accent;
 
-  border: 4px;
+  border: 2px;
   border-radius: 0px; /* Removed rounded corners */
 }
 
@@ -81,8 +83,8 @@ prompt {
 listview {
   padding: 8px;
   border-radius: 0px; /* Removed rounded corners */
-  border: 0px 4px 4px 4px;
-  border-color: @gruv6;
+  border: 0px 2px 2px 2px;
+  border-color: @accent;
   background-color: @transparent;
   dynamic: false;
 }
@@ -105,7 +107,7 @@ element.normal.urgent {
 }
 
 element.selected.normal {
-  background-color: @gruv7;
+  background-color: @accent;
   text-color: @gruv0;
 }
 
@@ -124,9 +126,10 @@ element.alternate.normal {
 element-text,
 element-icon {
   size: 3ch;
-  margin: 0 10 0 0;
+  margin: 0 10px 0 0;
   vertical-align: 0.5;
-  text-color: @gruv6;
+  background-color: @transparent;
+  text-color: inherit;
 }
 
 button {

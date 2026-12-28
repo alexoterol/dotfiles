@@ -1,0 +1,25 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "ignore-gtk-theme": true,
+  "cssPriority": "user",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "control-center-margin-top": 8,
+  "control-center-margin-bottom": 8,
+  "control-center-margin-right": 8,
+  "control-center-width": 380,
+  "notification-window-width": 380,
+  "timeout": 8,
+  "timeout-low": 4,
+  "timeout-critical": 0,
+  "text-empty": "[ nothing here ]",
+  "widgets": ["title", "dnd", "mpris", "notifications"],
+  "widget-config": {
+    "title": { "text": "[N] Notifications", "clear-all-button": true, "button-text": "clear" },
+    "dnd": { "text": "[DND] Do not disturb" },
+    "mpris": { "autohide": true },
+    "notifications": { "vexpand": true }
+  }
+}

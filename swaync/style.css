@@ -1,0 +1,40 @@
+/* gruvbox, sharp corners. Everything else comes from /etc/xdg/swaync/style.css */
+@import url("/etc/xdg/swaync/style.css");
+
+:root {
+  --cc-bg: rgba(29, 32, 33, 0.96);
+  --noti-border-color: #504945;
+  --noti-bg: 40, 40, 40;
+  --noti-bg-alpha: 0.9;
+  --noti-bg-darker: #282828;
+  --noti-bg-hover: #3c3836;
+  --noti-bg-focus: rgba(80, 73, 69, 0.6);
+  --noti-close-bg: #504945;
+  --noti-close-bg-hover: #fb4934;
+  --text-color: #ebdbb2;
+  --text-color-disabled: #928374;
+  --bg-selected: #fe8019;
+  --notification-icon-size: 48px;
+  --border: 2px solid var(--noti-border-color);
+  --border-radius: 0px;
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+}
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Adwaita Mono", monospace;
+  border-radius: 0;
+}
+
+.control-center {
+  border: 2px solid #fe8019;
+}
+
+.widget-title > label {
+  font-size: 16px;
+  color: #fe8019;
+}
+
+.notification-row .notification-background .notification.critical {
+  border: 2px solid #fb4934;
+}

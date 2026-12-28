@@ -5,8 +5,8 @@
     "format": "{icon}",
     "show-special": false,
     "on-click": "activate",
-    "on-scroll-up": "hyprctl dispatch workspace e+1",
-    "on-scroll-down": "hyprctl dispatch workspace e-1",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
     "persistent-workspaces": {
       "1": [],
       "2": [],
@@ -20,8 +20,8 @@
 
   "clock": {
     "interval": 1,
-    "format": " [⏳] {:%H:%M} ",
-    "format-alt": " [⏳] {:%H:%M | %Y, %d %B, %A} ",
+    "format": " {:%H:%M} ",
+    "format-alt": " {:%H:%M | %A %d %B %Y} ",
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
     "calendar": {
       "mode": "year",
@@ -30,9 +30,9 @@
       "on-scroll": 1,
       "format": {
         "days": "<span color='#ebdbb2'><b>{}</b></span>",
-        "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+        "weeks": "<span color='#8ec07c'><b>W{}</b></span>",
         "weekdays": "<span color='#ebdbb2'><b>{}</b></span>",
-        "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+        "today": "<span color='#fe8019'><b><u>{}</u></b></span>"
       }
     },
     "actions": {
@@ -45,10 +45,10 @@
   },
 
   "battery": {
-    "format": "{capacity}% [⚡]",
-    "format-charging": "{capacity}% [⚡]",
-    "format-plugged": "{capacity}% [⚡]",
-    "format-alt": "{time} {capacity}% [⚡]",
+    "format": "{capacity}% [BAT]",
+    "format-charging": "{capacity}% [CHR]",
+    "format-plugged": "{capacity}% [AC]",
+    "format-alt": "{time} {capacity}% [BAT]",
     "interval": 10,
     "states": {
       "warning": 30,
@@ -64,7 +64,7 @@
 
   "hyprland/window": {
     "format": " {} ",
-    "max-length": 60,
+    "max-length": 36,
     "separate-outputs": true,
     "offscreen-css": true,
     "offscreen-css-text": "(inactive)",
@@ -78,7 +78,7 @@
 
   "memory": {
     "interval": 10,
-    "format": " {percentage}%[RAM] ",
+    "format": " {percentage}% [RAM] ",
     "format-alt-click": "click",
     "tooltip": true,
     "tooltip-format": "{used:0.1f}GB/{total:0.1f}G",
@@ -98,40 +98,38 @@
       "playing": ">",
       "stopped": ""
     },
-    "max-length": 30
+    "max-length": 24
   },
 
   "pulseaudio": {
-    "format": " {volume}%{icon} ",
+    "format": " {volume}% {icon} ",
     "format-bluetooth": " [BT] {volume}% {icon} ",
-    "format-muted": "[MUTE]",
+    "format-muted": " [MUTE] ",
     "format-icons": {
-      "headphone": "[S]",
-      "hands-free": "[S]",
-      "headset": "[S]",
-      "phone": "[S]",
-      "portable": "[S]",
-      "car": "[S]",
-      "default": ["[🔈]", "[🔉]", "[🔉]", "[🔊]"],
+      "headphone": "[HP]",
+      "hands-free": "[HP]",
+      "headset": "[HP]",
+      "phone": "[HP]",
+      "portable": "[HP]",
+      "car": "[HP]",
+      "default": ["[VOL]"],
       "ignored-sinks": ["Easy Effects Sink"]
     },
     "scroll-step": 5.0,
     "on-click": "pavucontrol -t 3",
-    "tooltip-format": "{icon} {desc} | {volume}%",
+    "tooltip-format": "{desc} | {volume}%",
     "smooth-scrolling-threshold": 1
   },
 
   "temperature": {
     "interval": 10,
     "tooltip": true,
-    "hwmon-path": [
-      "/sys/class/hwmon/hwmon1/temp1_input",
-      "/sys/class/thermal/thermal_zone0/temp"
-    ],
+    "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    "input-filename": "temp1_input",
     "critical-threshold": 82,
     "format-critical": "{temperatureC}°C {icon}",
     "format": " {temperatureC}°C {icon} ",
-    "format-icons": "[🌡️]",
+    "format-icons": ["[TMP]"],
     "on-click-right": "kitty -c ~/.dotfiles/kitty/kitty.conf --title nvtop sh -c 'nvtop'"
   },
 
@@ -139,14 +137,14 @@
     "tooltip": true,
     "format": " {} {icon} ",
     "format-icons": {
-      "notification": "[N]<span foreground='red'><sup>+</sup></span>",
+      "notification": "[N]<span foreground='#fb4934'><sup>+</sup></span>",
       "none": "[N]",
-      "dnd-notification": "[DND]<span foreground='red'><sup>+</sup></span>",
+      "dnd-notification": "[DND]<span foreground='#fb4934'><sup>+</sup></span>",
       "dnd-none": "[DND]",
-      "inhibited-notification": "[I]<span foreground='red'><sup>+</sup></span>",
+      "inhibited-notification": "[I]<span foreground='#fb4934'><sup>+</sup></span>",
       "inhibited-none": "[I]",
       "dnd-inhibited-notification":
-        "[DND-I]<span foreground='red'><sup>+</sup></span>",
+        "[DND-I]<span foreground='#fb4934'><sup>+</sup></span>",
       "dnd-inhibited-none": "[DND-I]"
     },
     "return-type": "json",
@@ -173,6 +171,15 @@
     ]
   },
 
+  "network": {
+    "interval": 10,
+    "format-wifi": " {signalStrength}% [NET] ",
+    "format-ethernet": " [ETH] ",
+    "format-disconnected": " [OFF] ",
+    "tooltip-format": "{essid} {ipaddr}",
+    "on-click": "kitty -c ~/.dotfiles/kitty/kitty.conf nmtui"
+  },
+
   "custom/cava": {
     "exec": "~/.dotfiles/hyprland/scripts/waybarCava.sh",
     "format": "{}",
@@ -180,6 +187,7 @@
   },
 
   "custom/lumi": {
+    "exec-if": "test -x ~/.cargo/bin/lumi",
     "exec": "~/.cargo/bin/lumi",
     "format": "{}"
   }
